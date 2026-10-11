@@ -5,16 +5,13 @@ vim.api.nvim_create_autocmd('LspAttach', {
     vim.keymap.set('n', 'gd', '<cmd>lua vim.lsp.buf.definition()<cr>', {buffer = event.buf})
 
     -- Return to previous location after going to definition
-    vim.api.nvim_set_keymap('n', 'gb', '<C-t>', {})
+    vim.keymap.set('n', 'gb', '<C-t>', {buffer = event.buf})
 
     -- Go to definition in new tab
-    vim.api.nvim_set_keymap('n', 'gdt', '<C-w><C-]><C-w>T', {})
+    vim.keymap.set('n', 'gdt', '<C-w><C-]><C-w>T', {buffer = event.buf})
 
     -- Code completion
-    vim.api.nvim_set_keymap('i', '<C-Space>', '<C-x><C-o>', {})
-
-    -- Don't open an empty buffer when triggering autocomplete
-    vim.o.completeopt = 'menu'
+    vim.keymap.set('i', '<C-Space>', '<C-x><C-o>', {buffer = event.buf})
 
     -- Show documentation for symbol
     vim.keymap.set('n', 'K', '<cmd>lua vim.lsp.buf.hover()<cr>', {buffer = event.buf})

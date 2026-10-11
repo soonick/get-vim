@@ -5,7 +5,10 @@ vim.g.mapleader = ';'
 vim.opt.swapfile = false
 
 --- No incremental search (only show search results after clicking enter)
-vim.opt.incsearch = false;
+vim.opt.incsearch = false
+
+-- Don't open an empty buffer when triggering autocomplete
+vim.opt.completeopt = 'menu'
 
 -- zx centers the cursor 30 lines below the top. I use this sometimes on vertical monitors
 vim.api.nvim_set_keymap('n', 'zx', 'zt30k', {})
@@ -87,7 +90,7 @@ vim.opt.shiftwidth = TAB_WIDTH
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "py",
   callback = function()
-    local PY_TAB_WIDTH = 2
+    local PY_TAB_WIDTH = 4
     vim.opt_local.shiftwidth = PY_TAB_WIDTH
     vim.opt_local.tabstop = PY_TAB_WIDTH
   end
@@ -119,7 +122,7 @@ vim.opt.smartcase = true
 
 -- Setup lazy plugin manager
 local lazypath = vim.fn.stdpath('data') .. '/lazy/lazy.nvim'
-if not vim.loop.fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
   vim.fn.system({
     'git',
     'clone',
