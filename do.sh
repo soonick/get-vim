@@ -51,6 +51,21 @@ for tool in git make; do
   fi
 done
 
+# nvim-treesitter needs tree-sitter-cli 0.26.1 or later to build parsers.
+# Distribution packages are older than that, so use the upstream release.
+case "$(uname -m)" in
+  x86_64) ts_arch=x64 ;;
+  aarch64) ts_arch=arm64 ;;
+  *)
+    echo "No tree-sitter-cli release for $(uname -m); install it manually." >&2
+    exit 1
+    ;;
+esac
+curl -fsSL "https://github.com/tree-sitter/tree-sitter/releases/latest/download/tree-sitter-linux-$ts_arch.gz" \
+  | gunzip > /tmp/tree-sitter
+sudo install -m 0755 /tmp/tree-sitter /usr/local/bin/tree-sitter
+rm -f /tmp/tree-sitter
+
 # Clone Neovim, or update it if it is already a checkout.
 if [ -d "$location" ]; then
   if [ -d "$location/.git" ] && git -C "$location" remote get-url origin 2>/dev/null | grep -q 'neovim/neovim'; then
