@@ -14,7 +14,15 @@ vim.opt.completeopt = 'menu'
 vim.api.nvim_set_keymap('n', 'zx', 'zt30k', {})
 
 -- " <Ctrl-j> Pretty formats curent buffer as JSON "
-vim.api.nvim_set_keymap('n', '<C-j>', ':%!python -m json.tool<CR>', {})
+vim.keymap.set('n', '<C-j>', function()
+  local py = vim.fn.executable('python3') == 1 and 'python3'
+    or vim.fn.executable('python') == 1 and 'python'
+  if not py then
+    vim.notify('No python/python3 executable found', vim.log.levels.ERROR)
+    return
+  end
+  vim.cmd('%!' .. py .. ' -m json.tool')
+end, { desc = 'Format buffer as JSON' })
 
 -- Show tabs and trailing spaces
 vim.opt.listchars = {
