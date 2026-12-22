@@ -82,8 +82,18 @@ vim.api.nvim_set_keymap('v', '<Tab>', '>gv', {})
 
 -- Show all diagnostics for current line in pop up
 vim.api.nvim_set_keymap( 'n', '<Leader>do', ':lua vim.diagnostic.open_float()<CR>', {})
-vim.api.nvim_set_keymap( 'n', '<Leader>dn', ':lua vim.diagnostic.goto_next()<CR>', {})
-vim.api.nvim_set_keymap( 'n', '<Leader>dp', ':lua vim.diagnostic.goto_prev()<CR>', {})
+
+-- Go to next/previous diagnostic and show it in a pop up
+local function jump_to_diagnostic(count)
+  vim.diagnostic.jump({
+    count = count,
+    on_jump = function(_, bufnr)
+      vim.diagnostic.open_float({ bufnr = bufnr, scope = 'cursor', focus = false })
+    end,
+  })
+end
+vim.keymap.set('n', '<Leader>dn', function() jump_to_diagnostic(1) end, {})
+vim.keymap.set('n', '<Leader>dp', function() jump_to_diagnostic(-1) end, {})
 
 -- Replace tabs with spaces
 vim.opt.expandtab = true
