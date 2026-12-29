@@ -49,15 +49,6 @@ vim.api.nvim_create_autocmd(
 
 -- Highlight current line
 vim.opt.cursorline = true
-vim.api.nvim_set_hl(
-  0,
-  'CursorLine',
-  {
-    bold = true,
-    bg = '#333333',
-    ctermbg = 235,
-  }
-)
 
 -- Treat long lines as break lines (useful when moving around in them)
 vim.api.nvim_set_keymap('n', 'j', 'gj', {})
@@ -128,11 +119,26 @@ vim.opt.number = true
 -- Highlight column 81
 vim.opt.colorcolumn = '81'
 
--- Change spellcheck highlight to be easier to read
-vim.api.nvim_set_hl(0, "SpellBad", {underdotted=true, bold=true, fg="#ff0000", ctermfg="red"})
-vim.api.nvim_set_hl(0, "SpellCap", {underdotted=true, bold=true, fg="#ff0000", ctermfg="red"})
-vim.api.nvim_set_hl(0, "SpellRare", {underdotted=true, bold=true, fg="#ff0000", ctermfg="red"})
-vim.api.nvim_set_hl(0, "SpellLocal", {underdotted=true, bold=true, fg="#ff0000", ctermfg="red"})
+-- Loading a colorscheme resets all highlights, so ours are set after it
+vim.api.nvim_create_autocmd('ColorScheme', {
+  callback = function()
+    vim.api.nvim_set_hl(
+      0,
+      'CursorLine',
+      {
+        bold = true,
+        bg = '#333333',
+        ctermbg = 235,
+      }
+    )
+
+    -- Change spellcheck highlight to be easier to read
+    vim.api.nvim_set_hl(0, "SpellBad", {underdotted=true, bold=true, fg="#ff0000", ctermfg="red"})
+    vim.api.nvim_set_hl(0, "SpellCap", {underdotted=true, bold=true, fg="#ff0000", ctermfg="red"})
+    vim.api.nvim_set_hl(0, "SpellRare", {underdotted=true, bold=true, fg="#ff0000", ctermfg="red"})
+    vim.api.nvim_set_hl(0, "SpellLocal", {underdotted=true, bold=true, fg="#ff0000", ctermfg="red"})
+  end
+})
 
 -- Search case insensitive if term is all lowercase
 vim.opt.ignorecase = true
